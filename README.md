@@ -1,5 +1,9 @@
 # Laravel 電商交易平台
 
+> **[開啟線上展示 →](https://akira0414.github.io/laravel-commerce-platform/)**
+>
+> GitHub Pages 靜態展示版，可瀏覽商品、操作模擬購物車，以及預覽顧客訂單與商店管理畫面。登入、付款與訂單資料均為展示，不提供實際交易。完整 Laravel 功能請依下方步驟在本機執行。
+
 這是一個使用 Laravel 12 建立的電商作品集專案，包含顧客購物流程、商店管理後台、訂單狀態機、庫存一致性、模擬付款以及 Webhook 安全處理。
 
 專案不只展示商品與結帳畫面，也著重實務電商系統常見的問題：避免超賣、重複扣款、Webhook 重複處理、付款資料核對，以及未付款訂單逾時釋放庫存。
@@ -324,3 +328,7 @@ DB_CONNECTION=sqlite
 ## 授權
 
 本專案採用 MIT License。
+
+## GitHub Pages 展示版
+
+展示來源為 pages/，沿用商店的 SCSS。執行 npm run build:pages 後，靜態產物會輸出至 dist-pages/。推送 main 後，GitHub Actions 會自動建置及部署，Pull Request 則僅驗證建置。產物僅包含展示用 HTML、CSS、JavaScript 與圖像。

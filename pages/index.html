@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laravel 電商交易平台靜態展示：商品選物、購物車、顧客訂單與商店營運畫面。">
+  <link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+  <title>質感選物｜電商平台展示</title>
+</head>
+<body>
+  <div class="top-note">靜態展示版 · 所有商品、訂單與操作均為模擬資料，不提供實際交易。</div>
+  <nav class="wrap nav" aria-label="主要導覽">
+    <a class="brand" href="#">質感選物</a>
+    <div class="nav-links">
+      <a href="#products">本季選物</a>
+      <a href="#orders">顧客訂單</a>
+      <a href="#dashboard">商店管理</a>
+      <button class="nav-auth-button" id="preview-login">登入預覽</button>
+      <button class="cart-button" id="open-cart">購物車 <span class="count" id="cart-count">0</span></button>
+    </div>
+  </nav>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy"><div class="kicker">Everyday objects, thoughtfully chosen</div><h1>讓日常，<br>多一點從容。</h1><p>挑選耐看、耐用，也值得長久陪伴的生活單品。</p><a class="primary" href="#products">探索本季選物</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="product-shape"></div></div>
+    </section>
+    <section class="wrap trust" aria-label="完整平台功能"><div><b>即時庫存</b><span>完整平台於結帳時保留庫存</span></div><div><b>安全付款核對</b><span>確認金額與幣別後才扣庫存</span></div><div><b>訂單全程可追蹤</b><span>付款、出貨與送達狀態一致更新</span></div></section>
+    <section class="wrap" id="products"><div class="section-head"><div><div class="kicker">Selected for you</div><h2>本季選物</h2></div><p>試著加入購物車，體驗選物流程。</p></div><div class="products" id="product-list"></div></section>
+    <section class="wrap preview-section" id="orders">
+      <div class="section-head"><div><div class="kicker">Your everyday collection</div><h2>我的訂單</h2></div><span class="demo-tag">顧客畫面預覽</span></div>
+      <article class="preview-card"><div class="order-heading"><div><span class="muted">示範訂單</span><h3>ORD-DEMO-0001</h3></div><span class="status">已出貨</span></div><p>Black T-Shirt / M × 1 · Grey Hoodie / L × 1</p><div class="order-timeline"><span>✓ 訂單成立</span><span>✓ 付款成功</span><span>✓ 商家接單</span><span>● 商品出貨</span><span class="muted">○ 等待送達</span></div><div class="order-heading"><span class="muted">物流追蹤：DEMO-20260001</span><strong>NT$ 2,470</strong></div></article>
+    </section>
+    <section class="wrap preview-section" id="dashboard">
+      <div class="section-head"><div><div class="kicker">Behind the storefront</div><h2>商店營運中心</h2></div><span class="demo-tag">管理員畫面預覽</span></div>
+      <div class="metrics"><article class="preview-card"><span class="muted">今日訂單</span><strong>12</strong><small>示範統計</small></article><article class="preview-card"><span class="muted">今日營業額</span><strong>NT$ 28,640</strong><small>示範統計</small></article><article class="preview-card"><span class="muted">待出貨</span><strong>4</strong><small>示範統計</small></article></div>
+      <div class="preview-card table-scroll"><h3>商品與庫存</h3><table><thead><tr><th>商品</th><th>SKU</th><th>實際庫存</th><th>保留庫存</th><th>可銷售</th></tr></thead><tbody><tr><td>Black T-Shirt / M</td><td>TSHIRT-BLK-M</td><td>30</td><td>2</td><td>28</td></tr><tr><td>Grey Hoodie / L</td><td>HOODIE-GRY-L</td><td>15</td><td>1</td><td>14</td></tr><tr><td>Navy Cap</td><td>CAP-NVY</td><td>50</td><td>0</td><td>50</td></tr></tbody></table></div>
+    </section>
+    <section class="story" id="reliability"><div class="wrap story-grid"><div><div class="kicker">Reliable by design</div><h2>簡單購物，可靠處理。</h2><p>完整 Laravel 平台使用交易與 Webhook 保持訂單、庫存、付款與物流狀態一致。此網站展示畫面及瀏覽器內的模擬互動。</p></div><div class="tech-card"><div class="tech-row"><div class="tech-icon">庫</div><div><b>庫存保留</b><span>付款成功才正式扣除。</span></div></div><div class="tech-row"><div class="tech-icon">簽</div><div><b>可信任通知</b><span>HMAC 與時效驗證。</span></div></div></div></div></section>
+  </main>
+  <footer class="wrap footer"><span>Commerce Platform · 靜態展示</span><span><a href="https://github.com/akira0414/laravel-commerce-platform">GitHub 原始碼</a> · <a href="https://github.com/akira0414/laravel-commerce-platform/blob/main/docs/API.md">API 文件</a></span></footer>
+  <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-heading"><h2 id="cart-title">選物購物車</h2><button class="close" data-close="cart-dialog" aria-label="關閉購物車">×</button></div><p class="muted">僅供展示，不會送出訂單或進行付款。</p><div id="cart-items"></div><div class="total"><span>合計</span><strong id="cart-total">NT$ 0</strong></div><button class="checkout demo-checkout" id="preview-checkout">預覽結帳結果</button><p id="checkout-result" role="status" hidden>模擬結帳完成！這是展示操作，沒有建立真實訂單，也沒有進行扣款。</p></dialog>
+  <dialog id="login-dialog" aria-labelledby="login-title"><div class="dialog-heading"><h2 id="login-title">歡迎回來</h2><button class="close" data-close="login-dialog" aria-label="關閉登入預覽">×</button></div><p class="muted">登入畫面預覽。此展示不接收帳號或密碼。</p><div class="field"><label for="demo-email">電子郵件</label><input id="demo-email" type="email" value="customer@example.com" readonly></div><div class="field"><label for="demo-password">密碼</label><input id="demo-password" type="password" value="demo-password" readonly></div><a class="primary preview-account" href="#orders">查看顧客訂單預覽</a></dialog>
+  <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
